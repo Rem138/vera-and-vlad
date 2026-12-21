@@ -1199,48 +1199,21 @@ export class PixelWorld {
   }
 
   _drawDayNightAtmosphere(ctx, w, h, stopFloat) {
-    const maxStop = Math.max(1, this.stops.length - 1);
-    const t = Math.max(0, Math.min(1, stopFloat / maxStop));
+    const idx = Math.max(0, Math.min(this.stops.length - 1, Math.round(stopFloat)));
+    const season = this._seasonForStop(idx);
+    const isFinale = idx >= this.stops.length - 1;
 
     ctx.save();
-    if (t < 0.25) {
-      // Fresh spring morning glow
-      const k = 1 - t / 0.25;
-      const g = ctx.createLinearGradient(0, 0, w * 0.7, h * 0.8);
-      g.addColorStop(0, `rgba(255, 224, 236, ${0.14 * k})`);
-      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    } else if (t < 0.58) {
-      // Warm bright summer sunbeams
-      const mid = 1 - Math.abs((t - 0.415) / 0.165);
-      const alpha = Math.max(0, mid) * 0.11;
-      const g = ctx.createLinearGradient(w * 0.85, 0, w * 0.2, h * 0.85);
-      g.addColorStop(0, `rgba(255, 245, 185, ${alpha})`);
-      g.addColorStop(0.55, `rgba(255, 235, 150, ${alpha * 0.35})`);
-      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    } else if (t < 0.84) {
-      // Golden autumn sunset!
-      const sunsetStrength = Math.sin(((t - 0.58) / 0.26) * Math.PI);
-      const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, `rgba(255, 122, 68, ${0.22 * sunsetStrength})`);
-      g.addColorStop(0.55, `rgba(255, 178, 92, ${0.12 * sunsetStrength})`);
-      g.addColorStop(1, `rgba(92, 34, 62, ${0.15 * sunsetStrength})`);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    } else {
-      // Cozy starry winter night with warm lantern glow around the couple!
-      const nightStrength = Math.min(1, (t - 0.84) / 0.12);
-      const rad = ctx.createRadialGradient(w * 0.5, h * 0.5, 45, w * 0.5, h * 0.5, Math.max(w, h) * 0.68);
-      rad.addColorStop(0, `rgba(255, 214, 130, ${0.06 * nightStrength})`);
-      rad.addColorStop(0.42, `rgba(20, 28, 72, ${0.24 * nightStrength})`);
-      rad.addColorStop(1, `rgba(10, 14, 42, ${0.46 * nightStrength})`);
+    if (season === 'winter' || isFinale) {
+      // Cozy starry winter twilight with warm lantern glow around the couple!
+      const nightStrength = isFinale ? 1.0 : 0.72;
+      const rad = ctx.createRadialGradient(w * 0.5, h * 0.5, 48, w * 0.5, h * 0.5, Math.max(w, h) * 0.68);
+      rad.addColorStop(0, `rgba(255, 214, 130, ${0.07 * nightStrength})`);
+      rad.addColorStop(0.42, `rgba(20, 28, 72, ${0.22 * nightStrength})`);
+      rad.addColorStop(1, `rgba(10, 14, 42, ${0.42 * nightStrength})`);
       ctx.fillStyle = rad;
       ctx.fillRect(0, 0, w, h);
 
-      // Gentle twinkling night fireflies / stars near top
       for (let i = 0; i < 16; i++) {
         const sx = ((i * 97 + 31) % 100) * 0.01 * w;
         const sy = ((i * 53 + 17) % 45) * 0.01 * h;
@@ -1248,6 +1221,29 @@ export class PixelWorld {
         ctx.fillStyle = `rgba(255, 244, 196, ${tw * 0.85})`;
         ctx.fillRect(Math.round(sx), Math.round(sy), 2.5, 2.5);
       }
+    } else if (season.startsWith('spring')) {
+      // Fresh spring morning glow
+      const g = ctx.createLinearGradient(0, 0, w * 0.7, h * 0.8);
+      g.addColorStop(0, 'rgba(255, 224, 236, 0.14)');
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    } else if (season.startsWith('summer')) {
+      // Warm bright summer sunbeams
+      const g = ctx.createLinearGradient(w * 0.85, 0, w * 0.2, h * 0.85);
+      g.addColorStop(0, 'rgba(255, 245, 185, 0.12)');
+      g.addColorStop(0.55, 'rgba(255, 235, 150, 0.04)');
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      // Golden autumn sunset!
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, 'rgba(255, 122, 68, 0.19)');
+      g.addColorStop(0.55, 'rgba(255, 178, 92, 0.10)');
+      g.addColorStop(1, 'rgba(92, 34, 62, 0.13)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
     }
     ctx.restore();
   }

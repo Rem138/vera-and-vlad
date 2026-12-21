@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Влад ♥ Вера — Наш год вместе 🎁</title>
-  <meta name="description" content="Интерактивная пиксельная игра-подарок с вашей историей, мини-играми, фотографиями, любимой песней и личным письмом под салют." />
+  <meta name="description" content="Секретный подарок — наш год вместе в воспоминаниях, фото, видео и тёплых моментах." />
   <meta name="theme-color" content="#0d1033" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="🎁 Тебе пришёл секретный подарок. Открой со звуком 🎧" />
-  <meta property="og:description" content="Интерактивная пиксельная игра о нашей истории — мини-игры, фото, секретный купон и письмо под салют ❤️" />
+  <meta property="og:title" content="🎁 Для Влада — секретный подарок. Открой со звуком 🎧" />
+  <meta property="og:description" content="Наш год вместе — 12 глав, фото, видео, секретный купон и письмо под салют ❤️" />
   <meta property="og:image" content="assets/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="🎁 Тебе пришёл секретный подарок. Открой со звуком 🎧" />
+  <meta name="twitter:title" content="🎁 Для Влада — секретный подарок. Открой со звуком 🎧" />
   <meta name="twitter:image" content="assets/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,8 +21,7 @@
 </head>
 <body>
   <div id="app">
-    <!-- Background Canvas for the pixel-art world, snow/petals/leaves, flyover -->
-    <canvas id="world-canvas" aria-label="Пиксельная карта 2026 года"></canvas>
+    <canvas id="world-canvas" aria-label="Карта нашего года"></canvas>
 
     <!-- SCREEN 1: GIFT INTRO -->
     <section id="screen-gift" class="screen screen--active" aria-label="Подарок">
@@ -42,8 +42,8 @@
             </div>
             <div class="pixel-gift__tag">
               <span class="tag-hole"></span>
-              <span class="tag-line1" id="gift-tag-to">Для Лизы</span>
-              <span class="tag-line2" id="gift-tag-from">от Алекса</span>
+              <span class="tag-line1" id="gift-tag-to">Для Влада ❤️</span>
+              <span class="tag-line2" id="gift-tag-from">от Веры</span>
             </div>
           </div>
         </button>
@@ -56,11 +56,11 @@
     <section id="screen-title" class="screen" aria-label="Главный экран">
       <div class="title-overlay">
         <h1 class="title-names" id="title-names">
-          <span class="name-left" id="title-name-1">АЛЕКС</span>
+          <span class="name-left" id="title-name-1">ВЛАД</span>
           <span class="name-heart">♥</span>
-          <span class="name-right" id="title-name-2">ЛИЗА</span>
+          <span class="name-right" id="title-name-2">ВЕРА</span>
         </h1>
-        <p class="title-subtitle" id="title-subtitle">ИГРА О НАШЕМ 2026</p>
+        <p class="title-subtitle" id="title-subtitle">НАШ ГОД ВМЕСТЕ • 2025–2026</p>
         <div class="title-actions">
           <button id="btn-start" class="px-btn px-btn--yellow px-btn--lg" type="button">
             ▶ НАЧАТЬ
@@ -69,76 +69,61 @@
             🔊 ЗВУК: ВКЛ
           </button>
         </div>
-        <p class="title-meta" id="title-meta">загружено 0 воспоминаний • 10 глав</p>
-        <a id="title-order-btn" class="order-pill" href="#" target="_blank" rel="noopener" hidden>💌 Хочу такую игру</a>
+        <p class="title-meta" id="title-meta">загружено 75 воспоминаний • 12 глав</p>
       </div>
     </section>
 
     <!-- SCREEN 3: MAP HUD -->
     <section id="screen-map" class="screen screen--passthrough" aria-label="Карта путешествия">
-      <!-- Top-left progress widget -->
       <aside class="hud-progress" id="hud-progress">
         <button class="hud-progress__header" id="hud-progress-toggle" type="button">
-          <span id="hud-couple-label">Алекс • Лиза</span>
+          <span id="hud-couple-label">Влад • Вера</span>
           <span class="hud-progress__chevron">▾</span>
         </button>
         <div class="hud-progress__body" id="hud-progress-body">
           <div class="hud-progress__count">
-            ГЛАВЫ <span id="hud-chapters-count">0/10</span>
+            ГЛАВЫ <span id="hud-chapters-count">0/12</span>
           </div>
           <div class="hud-months-grid" id="hud-months-grid"></div>
         </div>
       </aside>
 
-      <!-- Top-right quick controls & cozy mini-player -->
       <div class="hud-controls">
         <div class="mini-player" id="mini-player">
           <button class="mini-player__btn" id="btn-music-toggle" type="button" title="Музыка">▶</button>
-          <span class="mini-player__title" id="mini-player-title">Наш трек #1</span>
+          <span class="mini-player__title" id="mini-player-title">Наш тёплый Lo-Fi</span>
           <button class="mini-player__btn" id="btn-music-next" type="button" title="Следующий трек">⏭</button>
         </div>
         <button id="btn-sound-map" class="px-btn px-btn--dark px-btn--icon" type="button" title="Звук">🔊</button>
         <button id="btn-overview" class="px-btn px-btn--dark px-btn--sm" type="button" title="Весь год">🗺 КАРТА</button>
       </div>
 
-      <!-- Chapter banner (shown briefly on arrival) -->
       <div class="chapter-banner" id="chapter-banner" aria-live="polite">
         <div class="chapter-banner__num" id="chapter-banner-num">ГЛАВА 1</div>
-        <div class="chapter-banner__month" id="chapter-banner-month">МАРТ</div>
-        <div class="chapter-banner__sub" id="chapter-banner-sub">Начало нашей истории</div>
+        <div class="chapter-banner__month" id="chapter-banner-month">ДЕКАБРЬ 2025</div>
+        <div class="chapter-banner__sub" id="chapter-banner-sub">Начало нашей зимы</div>
       </div>
 
-      <!-- Compact bottom action bar -->
       <div class="hud-bottom" id="hud-bottom">
         <button id="btn-prev-stop" class="px-btn px-btn--dark px-btn--icon" type="button" hidden title="Назад" aria-label="Предыдущий месяц">◀</button>
-        <button id="btn-open-chest" class="px-btn px-btn--mint hud-bottom__main" type="button" hidden>🎮 ОТКРЫТЬ</button>
-        <button id="btn-open-album" class="px-btn px-btn--dark px-btn--icon" type="button" hidden title="Фотоальбом месяца" aria-label="Фотоальбом">📸</button>
-        <button id="btn-next-stop" class="px-btn px-btn--yellow hud-bottom__next" type="button">▶ В ПУТЬ: МАРТ</button>
+        <button id="btn-open-chest" class="px-btn px-btn--mint hud-bottom__main" type="button" hidden>📸 ОТКРЫТЬ</button>
+        <button id="btn-next-stop" class="px-btn px-btn--yellow hud-bottom__next" type="button">▶ В ПУТЬ: ДЕКАБРЬ 2025</button>
       </div>
     </section>
 
-    <!-- SCREEN 3.5: INNER PIXEL STORY GAME (FALL-IN LEVEL) -->
-    <section id="screen-story" class="screen story-screen" aria-label="Уровень воспоминаний">
-      <div class="story-stage" id="story-stage">
-        <canvas id="story-canvas" width="270" height="480" aria-label="Пиксельная игра-история"></canvas>
-        <p class="story-hint">нажимай / Space — дальше • удерживай в мини-игре • Esc — на дорогу</p>
-      </div>
-    </section>
-
-    <!-- WEATHER / CINEMATIC TRANSITION CANVAS -->
     <canvas id="transition-canvas" class="transition-canvas" aria-hidden="true" hidden></canvas>
 
-    <!-- MODAL: ANIMATED MONTH MEMORY DECK (SHUFFLEABLE PHOTO & VIDEO STACK) -->
+    <!-- MODAL: MONTH MEMORY DECK -->
     <div id="modal-deck" class="modal" role="dialog" aria-modal="true" aria-labelledby="deck-month-title" hidden>
       <div class="modal__backdrop" data-close-modal="deck"></div>
       <div class="deck-shell">
         <div class="deck-header">
           <div>
             <div class="deck-title-row">
-              <h2 id="deck-month-title">МАРТ</h2>
-              <span class="deck-year" id="deck-year">2026</span>
+              <h2 id="deck-month-title">ДЕКАБРЬ</h2>
+              <span class="deck-year" id="deck-year">2025</span>
             </div>
-            <p class="deck-note" id="deck-note">Наше первое общение ✨</p>
+            <p class="deck-note" id="deck-note"></p>
           </div>
           <div class="deck-header-actions">
             <button class="px-btn px-btn--dark px-btn--sm" id="btn-deck-shuffle" type="button" title="Перемешать">🔀 МЕШАТЬ</button>
@@ -146,7 +131,6 @@
           </div>
         </div>
 
-        <!-- Optional voice message for this month -->
         <div class="voice-bar" id="deck-voice-bar" hidden>
           <button class="voice-bar__play" id="deck-voice-play" type="button" aria-label="Воспроизвести голосовое">▶</button>
           <div class="voice-bar__label">ГОЛОСОВОЕ</div>
@@ -154,7 +138,6 @@
           <div class="voice-bar__time" id="deck-voice-time">0:15</div>
         </div>
 
-        <!-- Animated Polaroid Card Stage -->
         <div class="deck-stage" id="deck-stage">
           <div class="deck-stack-bg deck-stack-bg--2" aria-hidden="true"></div>
           <div class="deck-stack-bg deck-stack-bg--1" aria-hidden="true"></div>
@@ -185,43 +168,23 @@
       </div>
     </div>
 
-    <!-- MODAL: SECRET VIP COUPON EASTER EGG (WITH SCRATCH-OFF GOLD FOIL) -->
+    <!-- MODAL: SECRET VIP COUPON -->
     <div id="modal-coupon" class="modal" role="dialog" aria-modal="true" aria-labelledby="coupon-title" hidden>
       <div class="modal__backdrop" data-close-modal="coupon"></div>
       <div class="coupon-card">
         <div class="coupon-card__badge" id="coupon-badge">СЕКРЕТНАЯ ПАСХАЛКА 🎟️</div>
-        <h2 class="coupon-card__title" id="coupon-title">ТЫ НАШЛА ТАЙНЫЙ КУПОН!</h2>
+        <h2 class="coupon-card__title" id="coupon-title">ТЫ НАШЁЛ ТАЙНЫЙ КУПОН!</h2>
         <div class="coupon-ticket" id="coupon-ticket">
-          <div class="coupon-ticket__headline" id="coupon-headline">Романтический ужин на твой выбор 🍷✨</div>
+          <div class="coupon-ticket__headline" id="coupon-headline">Вечер и желание на твой выбор ❤️✨</div>
           <p class="coupon-ticket__body" id="coupon-body"></p>
-          <div class="coupon-ticket__code" id="coupon-code">LOVE-2026-VIP</div>
-          <canvas id="coupon-scratch-canvas" class="coupon-scratch-canvas" width="340" height="190" aria-label="Защитный стираемый слой"></canvas>
+          <div class="coupon-ticket__code" id="coupon-code">VERA-LOVE-2026</div>
+          <canvas id="coupon-scratch-canvas" class="coupon-scratch-canvas" width="360" height="200" aria-label="Защитный стираемый слой"></canvas>
         </div>
-        <p class="coupon-card__hint" id="coupon-hint"></p>
         <button class="px-btn px-btn--yellow" type="button" data-close-modal="coupon">❤️ ЗАБРАТЬ КУПОН</button>
       </div>
     </div>
 
-    <!-- MODAL: 3-TIER PRICING & ORDER PACKAGES -->
-    <div id="modal-pricing" class="modal" role="dialog" aria-modal="true" aria-labelledby="pricing-title" hidden>
-      <div class="modal__backdrop" data-close-modal="pricing"></div>
-      <div class="pricing-shell">
-        <div class="pricing-shell__head">
-          <div>
-            <div class="pricing-shell__kicker">ПЕРСОНАЛЬНЫЙ ПОДАРОК ЗА 24 ЧАСА ✨</div>
-            <h2 class="pricing-shell__title" id="pricing-title">Выбери формат вашей игры</h2>
-          </div>
-          <button class="px-btn px-btn--dark px-btn--icon" type="button" data-close-modal="pricing" aria-label="Закрыть">✕</button>
-        </div>
-        <div class="pricing-grid" id="pricing-grid"></div>
-        <div class="pricing-contacts">
-          <a class="px-btn px-btn--yellow" id="pricing-ig-btn" href="#" target="_blank" rel="noopener">💌 ЗАКАЗАТЬ В INSTAGRAM</a>
-          <a class="px-btn px-btn--mint" id="pricing-tg-btn" href="#" target="_blank" rel="noopener">✈️ НАПИСАТЬ В TELEGRAM</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAL: FINALE LOCKED (COUNTDOWN TO 01.01.2027 00:00) -->
+    <!-- MODAL: FINALE LOCKED -->
     <div id="modal-lock" class="modal" role="dialog" aria-modal="true" aria-labelledby="lock-title" hidden>
       <div class="modal__backdrop" data-close-modal="lock"></div>
       <div class="lock-dialog">
@@ -231,7 +194,6 @@
         </p>
         <div class="lock-countdown" id="lock-countdown">00 ДН 00:00:00</div>
         <div class="lock-dialog__actions">
-          <button id="btn-demo-finale" class="px-btn px-btn--mint px-btn--sm" type="button">✨ ДЕМО: ОТКРЫТЬ ФИНАЛ</button>
           <button class="px-btn px-btn--yellow" type="button" data-close-modal="lock">ПОНЯТНО</button>
         </div>
       </div>
@@ -240,14 +202,13 @@
     <!-- SCREEN 4: FINALE SEQUENCE -->
     <section id="screen-finale" class="screen" aria-label="Финал">
       <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
-      <!-- Stage 1: Map Flyover -->
+
       <div class="finale-stage" id="finale-flyover" hidden>
-        <div class="flyover-title" id="flyover-title">Весь наш 2026 — на одной карте</div>
+        <div class="flyover-title" id="flyover-title">Весь наш год — на одной карте</div>
         <div class="flyover-polaroid" id="flyover-polaroid" hidden></div>
         <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-flyover-next" type="button">ДАЛЬШЕ ▶</button>
       </div>
 
-      <!-- Stage 2: Heart Collage -->
       <div class="finale-stage finale-stage--dark" id="finale-heart" hidden>
         <div class="heart-container" id="heart-container"></div>
         <div class="finale-bottom-bar">
@@ -256,16 +217,14 @@
         </div>
       </div>
 
-      <!-- Stage 3: Year Stats -->
       <div class="finale-stage finale-stage--dark" id="finale-stats" hidden>
         <div class="stats-grid" id="stats-grid"></div>
         <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-stats-next" type="button">ДАЛЬШЕ ▶</button>
       </div>
 
-      <!-- Stage 4: Personal Letter -->
       <div class="finale-stage finale-stage--dark" id="finale-letter" hidden>
         <div class="letter-paper">
-          <h2 class="letter-paper__title" id="letter-title">С Новым годом!</h2>
+          <h2 class="letter-paper__title" id="letter-title">Спасибо за наш год! ❤️</h2>
           <div class="voice-bar voice-bar--letter" id="letter-voice-bar" hidden>
             <button class="voice-bar__play" id="letter-voice-play" type="button" aria-label="Голосовое к письму">▶</button>
             <div class="voice-bar__label">ГОЛОСОВОЕ</div>
@@ -279,14 +238,13 @@
         <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-letter-next" type="button">ДАЛЬШЕ ▶</button>
       </div>
 
-      <!-- Stage 4.5: Interactive Time Capsule for Next Year -->
       <div class="finale-stage finale-stage--dark" id="finale-capsule" hidden>
         <div class="capsule-card">
           <div class="capsule-card__badge">КАПСУЛА ВРЕМЕНИ ⏳</div>
           <h2 class="capsule-card__title" id="capsule-title">Капсула времени на 2027 💌</h2>
-          <p class="capsule-card__sub" id="capsule-subtitle">Загадай желание для вас двоих или напиши ответ на письмо ✨</p>
+          <p class="capsule-card__sub" id="capsule-subtitle">Загадай желание для нас двоих или напиши ответ на письмо ✨</p>
           <div class="capsule-chips" id="capsule-chips"></div>
-          <textarea class="capsule-input" id="capsule-input" rows="3" maxlength="220" placeholder="Напиши здесь своё желание или ответ любимому человеку…"></textarea>
+          <textarea class="capsule-input" id="capsule-input" rows="3" maxlength="220" placeholder="Напиши здесь своё желание или ответ…"></textarea>
           <div class="capsule-actions">
             <button class="px-btn px-btn--yellow px-btn--sm" id="btn-capsule-save" type="button">💾 СОХРАНИТЬ БИЛЕТ 2027</button>
             <button class="px-btn px-btn--mint px-btn--sm" id="btn-capsule-tg" type="button">✈️ ОТПРАВИТЬ ОТВЕТ</button>
@@ -295,14 +253,8 @@
         <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-capsule-next" type="button">ДАЛЬШЕ ▶</button>
       </div>
 
-      <!-- Stage 5: Credits -->
       <div class="finale-stage finale-stage--dark" id="finale-credits" hidden>
         <div class="credits-box" id="credits-box"></div>
-        <div class="order-cta-card" id="credits-order-cta" hidden>
-          <div class="order-cta-card__title" id="order-cta-title">Хочешь такую же игру про вашу пару?</div>
-          <p class="order-cta-card__desc" id="order-cta-desc"></p>
-          <a class="px-btn px-btn--yellow order-cta-card__btn" id="order-cta-link" href="#" target="_blank" rel="noopener">💌 ЗАКАЗАТЬ СВОЮ ИГРУ</a>
-        </div>
         <div class="credits-actions">
           <button class="px-btn px-btn--mint px-btn--sm" id="btn-share-story-credits" type="button">📸 ОТКРЫТКА В STORIES</button>
           <button class="px-btn px-btn--dark px-btn--sm" id="btn-replay" type="button">↺ НА КАРТУ</button>

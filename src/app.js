@@ -2,7 +2,6 @@ import { GAME_CONFIG, CHAPTERS } from './data.js';
 import { PixelWorld } from './world.js';
 import { SoundManager, VoicePlayer } from './audio.js';
 import { PixelFireworks } from './fireworks.js';
-import { PixelStoryGame } from './story-game.js';
 import { WeatherTransition, getWeatherThemeForSeason, getWeatherKicker } from './transitions.js';
 
 // ============================================================================
@@ -42,7 +41,6 @@ const screens = {
   gift: document.getElementById('screen-gift'),
   title: document.getElementById('screen-title'),
   map: document.getElementById('screen-map'),
-  story: document.getElementById('screen-story'),
   finale: document.getElementById('screen-finale'),
 };
 
@@ -50,7 +48,6 @@ const modals = {
   deck: document.getElementById('modal-deck'),
   lock: document.getElementById('modal-lock'),
   coupon: document.getElementById('modal-coupon'),
-  pricing: document.getElementById('modal-pricing'),
 };
 
 document.getElementById('gift-tag-to').textContent = GAME_CONFIG.giftTag.to;
@@ -62,59 +59,6 @@ if (tName2) tName2.textContent = GAME_CONFIG.couple.partner2.name.toUpperCase();
 document.getElementById('title-subtitle').textContent = GAME_CONFIG.titleSubtitle;
 document.getElementById('hud-couple-label').textContent = `${GAME_CONFIG.couple.partner1.name} • ${GAME_CONFIG.couple.partner2.name}`;
 document.getElementById('title-meta').textContent = `загружено ${allMemories.length} воспоминаний • ${CHAPTERS.length} глав`;
-
-// Subtle demo order links + 3-Tier Pricing Modal (hidden automatically for paid client builds when isDemo === false)
-function openPricingModal(e) {
-  if (GAME_CONFIG.pricing && GAME_CONFIG.pricing.length > 0 && modals.pricing) {
-    if (e) e.preventDefault();
-    sound.playClick();
-    const grid = document.getElementById('pricing-grid');
-    if (grid) {
-      grid.innerHTML = '';
-      GAME_CONFIG.pricing.forEach((tier) => {
-        const card = document.createElement('div');
-        card.className = 'tier-card' + (tier.popular ? ' tier-card--popular' : '');
-        const feats = (tier.features || []).map((f) => `<li>✓ ${f}</li>`).join('');
-        card.innerHTML = `
-          <div>
-            <div class="tier-card__badge">${tier.badge || ''}</div>
-            <div class="tier-card__name">${tier.name || ''}</div>
-            <div class="tier-card__price">${tier.price || ''}</div>
-            <ul class="tier-card__list">${feats}</ul>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-    const igBtn = document.getElementById('pricing-ig-btn');
-    const tgBtn = document.getElementById('pricing-tg-btn');
-    if (igBtn) igBtn.href = GAME_CONFIG.orderLink || 'https://instagram.com/';
-    if (tgBtn) {
-      tgBtn.href = GAME_CONFIG.telegramLink || GAME_CONFIG.orderLink || 'https://t.me/';
-      tgBtn.hidden = !GAME_CONFIG.telegramLink && !GAME_CONFIG.orderLink;
-    }
-    modals.pricing.hidden = false;
-  }
-}
-
-if (GAME_CONFIG.isDemo) {
-  const titleOrderBtn = document.getElementById('title-order-btn');
-  if (titleOrderBtn) {
-    titleOrderBtn.hidden = false;
-    titleOrderBtn.href = GAME_CONFIG.orderLink || '#';
-    titleOrderBtn.textContent = GAME_CONFIG.orderButtonText || '💌 Хочу такую игру';
-    titleOrderBtn.addEventListener('click', openPricingModal);
-  }
-  const ctaCard = document.getElementById('credits-order-cta');
-  if (ctaCard) {
-    ctaCard.hidden = false;
-    document.getElementById('order-cta-title').textContent = GAME_CONFIG.orderCtaTitle || 'Хочешь такую же игру про вашу пару?';
-    document.getElementById('order-cta-desc').textContent = GAME_CONFIG.orderCtaDesc || '';
-    const ctaLink = document.getElementById('order-cta-link');
-    ctaLink.href = GAME_CONFIG.orderLink || '#';
-    ctaLink.addEventListener('click', openPricingModal);
-  }
-}
 
 const deckVoicePlayer = new VoicePlayer(
   document.getElementById('deck-voice-bar'),
@@ -133,8 +77,6 @@ const letterVoicePlayer = new VoicePlayer(
 const canvas = document.getElementById('world-canvas');
 const transitionCanvas = document.getElementById('transition-canvas');
 const weatherTransition = new WeatherTransition(transitionCanvas);
-const storyStage = document.getElementById('story-stage');
-const storyCanvas = document.getElementById('story-canvas');
 
 let activeChapterIdx = 0;
 let activeStoryIdx = 0;
@@ -146,11 +88,6 @@ let deckCursor = 0;
 let bannerTimer = null;
 let countdownTimer = null;
 let letterTypingTimer = null;
-
-const storyGame = new PixelStoryGame(storyCanvas, storyStage, GAME_CONFIG.couple, {
-  onComplete: () => returnFromStory(true),
-  onExit: () => returnFromStory(false),
-});
 
 const world = new PixelWorld(canvas, GAME_CONFIG, CHAPTERS, {
   onArriveStop: (stopIdx) => {
@@ -407,7 +344,6 @@ const hudMonthsGrid = document.getElementById('hud-months-grid');
 const hudChaptersCount = document.getElementById('hud-chapters-count');
 const btnPrevStop = document.getElementById('btn-prev-stop');
 const btnOpenChest = document.getElementById('btn-open-chest');
-const btnOpenAlbum = document.getElementById('btn-open-album');
 const btnNextStop = document.getElementById('btn-next-stop');
 const chapterBanner = document.getElementById('chapter-banner');
 
@@ -450,20 +386,17 @@ function updateMapHud() {
 
   if (stop === 0) {
     btnOpenChest.hidden = true;
-    btnOpenAlbum.hidden = true;
     btnNextStop.hidden = false;
     btnNextStop.textContent = `▶ В ПУТЬ: ${CHAPTERS[0].name}`;
   } else if (stop >= 1 && stop <= totalChapters) {
     const ch = CHAPTERS[stop - 1];
     btnOpenChest.hidden = false;
     btnOpenChest.textContent = `📸 ${ch.name}`;
-    btnOpenAlbum.hidden = true;
     btnNextStop.hidden = false;
     btnNextStop.textContent = stop < totalChapters ? `${CHAPTERS[stop].shortName} ▶` : '🎁 ФИНАЛ ▶';
   } else {
     btnOpenChest.hidden = false;
     btnOpenChest.textContent = '🎁 ОТКРЫТЬ ФИНАЛ';
-    btnOpenAlbum.hidden = true;
     btnNextStop.hidden = true;
   }
 }
@@ -485,10 +418,6 @@ btnOpenChest.addEventListener('click', () => {
   const stop = world.currentStop;
   if (stop >= 1 && stop <= CHAPTERS.length) openMonthExperience(stop - 1);
   else if (stop === CHAPTERS.length + 1) tryOpenFinale();
-});
-btnOpenAlbum.addEventListener('click', () => {
-  const stop = world.currentStop;
-  if (stop >= 1 && stop <= CHAPTERS.length) openMonthDeck(stop - 1);
 });
 document.getElementById('btn-overview').addEventListener('click', () => {
   sound.playClick();
@@ -600,7 +529,11 @@ function renderDeckCard(animType = 'next') {
   );
 
   const oldVid = polaroidMedia.querySelector('video');
-  if (oldVid) oldVid.pause();
+  if (oldVid) {
+    oldVid.pause();
+    oldVid.removeAttribute('src');
+    oldVid.load();
+  }
 
   polaroidMedia.classList.remove('polaroid-media--circle', 'polaroid-media--developing');
   void polaroidMedia.offsetWidth;
@@ -709,14 +642,6 @@ function closeModal(name) {
 document.querySelectorAll('[data-close-modal]').forEach((el) => {
   el.addEventListener('click', () => closeModal(el.dataset.closeModal));
 });
-
-const btnDemoFinale = document.getElementById('btn-demo-finale');
-if (btnDemoFinale) {
-  btnDemoFinale.addEventListener('click', () => {
-    closeModal('lock');
-    startFinaleSequence();
-  });
-}
 
 // ============================================================================
 // ФИНАЛ И ТАЙМЕР ДО 01.01.2027 00:00 (БЕЗ ПРЕДПРОСМОТРА)
@@ -1217,11 +1142,7 @@ document.getElementById('btn-replay').addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
-  if (storyGame.isOpen || portalBusy) return;
-  if (modals.pricing && !modals.pricing.hidden) {
-    if (e.key === 'Escape') closeModal('pricing');
-    return;
-  }
+  if (portalBusy) return;
   if (modals.coupon && !modals.coupon.hidden) {
     if (e.key === 'Escape') closeModal('coupon');
     return;
