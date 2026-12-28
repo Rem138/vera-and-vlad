@@ -687,12 +687,11 @@ const finaleStages = {
   heart: document.getElementById('finale-heart'),
   stats: document.getElementById('finale-stats'),
   letter: document.getElementById('finale-letter'),
-  capsule: document.getElementById('finale-capsule'),
   credits: document.getElementById('finale-credits'),
 };
 
 function showFinaleStage(stageName) {
-  Object.entries(finaleStages).forEach(([k, el]) => { el.hidden = k !== stageName; });
+  Object.entries(finaleStages).forEach(([k, el]) => { if (el) el.hidden = k !== stageName; });
 }
 
 function startFinaleSequence() {
@@ -799,7 +798,7 @@ document.getElementById('btn-letter-next').addEventListener('click', () => {
   sound.playClick();
   letterVoicePlayer.stop();
   clearInterval(letterTypingTimer);
-  startCapsuleStage();
+  startCreditsStage();
 });
 
 // ============================================================================
