@@ -1385,9 +1385,9 @@ export class PixelWorld {
       ctx.font = '700 30px "Caveat", cursive';
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(0,0,0,0.7)';
-      ctx.fillText('Апрель — Наш первый поцелуй ❤️', w / 2 + 2, h * 0.24 + 2);
+      ctx.fillText('Наш особенный момент ❤️', w / 2 + 2, h * 0.24 + 2);
       ctx.fillStyle = '#ffe6ee';
-      ctx.fillText('Апрель — Наш первый поцелуй ❤️', w / 2, h * 0.24);
+      ctx.fillText('Наш особенный момент ❤️', w / 2, h * 0.24);
       ctx.restore();
     }
 
