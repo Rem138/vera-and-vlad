@@ -430,11 +430,19 @@ export class VoicePlayer {
     this.transcriptEl = trEl;
     this.audio = voiceConfig.url ? new Audio(voiceConfig.url) : null;
     if (this.audio) {
+      this.audio.preload = 'metadata';
       this.audio.addEventListener('timeupdate', () => {
         if (!this.audio.duration) return;
         this._paintProgress(this.audio.currentTime / this.audio.duration);
+        const cur = Math.floor(this.audio.currentTime);
+        const m = Math.floor(cur / 60);
+        const s = String(cur % 60).padStart(2, '0');
+        this.timeEl.textContent = `${m}:${s} / ${this.voiceConfig?.duration || '0:00'}`;
       });
-      this.audio.addEventListener('ended', () => this.stop());
+      this.audio.addEventListener('ended', () => {
+        this.stop();
+        this.onStateChange?.(false);
+      });
     }
   }
 
@@ -447,7 +455,14 @@ export class VoicePlayer {
 
   toggle() {
     if (this.isPlaying) {
-      this.stop();
+      if (this.audio) {
+        this.isPlaying = false;
+        this.playBtn.textContent = '▶';
+        this.audio.pause();
+        this.onStateChange?.(false);
+      } else {
+        this.stop();
+      }
     } else {
       this.play();
     }
@@ -456,6 +471,7 @@ export class VoicePlayer {
   play() {
     this.isPlaying = true;
     this.playBtn.textContent = '❚❚';
+    this.onStateChange?.(true);
     if (this.audio) {
       this.audio.play().catch(() => {});
     } else {
@@ -497,6 +513,7 @@ export class VoicePlayer {
   }
 
   stop() {
+    const wasPlaying = this.isPlaying;
     this.isPlaying = false;
     this.playBtn.textContent = '▶';
     if (this.audio) {
@@ -506,5 +523,6 @@ export class VoicePlayer {
     clearInterval(this.demoTimer);
     if (this.voiceConfig?.duration) this.timeEl.textContent = this.voiceConfig.duration;
     this._paintProgress(0);
+    if (wasPlaying) this.onStateChange?.(false);
   }
 }

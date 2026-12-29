@@ -73,6 +73,8 @@ const letterVoicePlayer = new VoicePlayer(
   document.getElementById('letter-voice-wave'),
   document.getElementById('letter-voice-time')
 );
+deckVoicePlayer.onStateChange = (playing) => playing ? sound.suspendForMedia() : sound.resumeAfterMedia();
+letterVoicePlayer.onStateChange = (playing) => playing ? sound.suspendForMedia() : sound.resumeAfterMedia();
 
 const canvas = document.getElementById('world-canvas');
 const transitionCanvas = document.getElementById('transition-canvas');
