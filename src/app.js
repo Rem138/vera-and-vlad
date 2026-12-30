@@ -308,6 +308,7 @@ giftBtn.addEventListener('click', () => {
 const btnSoundTitle = document.getElementById('btn-sound-title');
 const btnSoundMap = document.getElementById('btn-sound-map');
 const btnMusicToggle = document.getElementById('btn-music-toggle');
+const btnMusicPrev = document.getElementById('btn-music-prev');
 const btnMusicNext = document.getElementById('btn-music-next');
 const miniPlayerTitle = document.getElementById('mini-player-title');
 
@@ -325,7 +326,8 @@ syncSoundButtons();
 btnSoundTitle.addEventListener('click', () => { sound.toggle(); syncSoundButtons(); });
 btnSoundMap.addEventListener('click', () => { sound.toggle(); syncSoundButtons(); });
 btnMusicToggle.addEventListener('click', () => { sound.toggleMusic(); syncSoundButtons(); });
-btnMusicNext.addEventListener('click', () => { sound.playClick(); sound.nextTrack(); syncSoundButtons(); });
+btnMusicPrev.addEventListener('click', () => { sound.playClick(); sound.changeTrack(-1); syncSoundButtons(); });
+btnMusicNext.addEventListener('click', () => { sound.playClick(); sound.changeTrack(1); syncSoundButtons(); });
 
 document.getElementById('btn-start').addEventListener('click', () => {
   sound.playClick();

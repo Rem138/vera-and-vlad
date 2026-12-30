@@ -1522,6 +1522,13 @@ body {
     width: 148px;
   }
 
+  .mini-player {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mini-player__btn { flex-shrink: 0; }
+
   .mini-player__title {
     max-width: 72px;
     font-size: 11px;

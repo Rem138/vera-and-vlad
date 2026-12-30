@@ -157,9 +157,9 @@ export class SoundManager {
     this._onTrackChange?.(this.getCurrentTrack(), this.musicPlaying);
   }
 
-  nextTrack() {
+  changeTrack(direction) {
     if (!this.playlist || this.playlist.length === 0) return;
-    this.trackIndex = (this.trackIndex + 1) % this.playlist.length;
+    this.trackIndex = (this.trackIndex + direction + this.playlist.length) % this.playlist.length;
     this._synthStep = 0;
     this.bgAudio?.pause();
     this.bgAudio = null;
@@ -190,7 +190,7 @@ export class SoundManager {
       this.bgAudio = new Audio(track.url);
       this.bgAudio.loop = !!track.loop;
       this.bgAudio.volume = 0.36;
-      this.bgAudio.addEventListener('ended', () => this.nextTrack());
+      this.bgAudio.addEventListener('ended', () => this.changeTrack(1));
       this.bgAudio.play().catch(() => {});
     } else {
       // Warm polyphonic Lo-Fi electric piano / music-box loop
