@@ -704,22 +704,65 @@ function startFinaleSequence() {
 
 const flyoverPolaroid = document.getElementById('flyover-polaroid');
 let lastFlyoverIdx = -1;
+let flyoverPreloaded = [];
+
+function getFlyoverPhotos() {
+  if (allPhotos.length <= 12) return allPhotos;
+  const picks = [];
+  const count = 12;
+  for (let i = 0; i < count; i++) {
+    picks.push(allPhotos[Math.floor((i * allPhotos.length) / count)]);
+  }
+  return picks;
+}
+
+function preloadFlyoverPhotos() {
+  if (flyoverPreloaded.length > 0) return;
+  flyoverPreloaded = getFlyoverPhotos().map((mem) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = mem.src;
+    return { mem, img };
+  });
+}
+
+// Unlock iOS WebAudio on the very first touch/click anywhere
+const unlockAudioOnce = () => {
+  sound._ensureCtx();
+  preloadFlyoverPhotos();
+};
+window.addEventListener('touchstart', unlockAudioOnce, { once: true, passive: true });
+window.addEventListener('pointerdown', unlockAudioOnce, { once: true, passive: true });
 
 function startFlyoverStage() {
   document.getElementById('flyover-title').textContent = GAME_CONFIG.finale.flyoverTitle;
+  preloadFlyoverPhotos();
   lastFlyoverIdx = -1;
   flyoverPolaroid.hidden = true;
+  flyoverPolaroid.innerHTML = '';
   showFinaleStage('flyover');
   world.setMode('flyover');
 }
 
 function handleFlyoverTick(progress) {
-  if (allPhotos.length === 0) return;
-  const idx = Math.min(allPhotos.length - 1, Math.floor(progress * allPhotos.length));
+  if (flyoverPreloaded.length === 0) preloadFlyoverPhotos();
+  if (flyoverPreloaded.length === 0) return;
+  const idx = Math.min(flyoverPreloaded.length - 1, Math.floor(progress * flyoverPreloaded.length));
   if (idx !== lastFlyoverIdx) {
+    const entry = flyoverPreloaded[idx];
+    // Only swap when image is actually loaded so it NEVER flashes a blank white square!
+    const readyEntry = (entry.img.complete && entry.img.naturalWidth > 0)
+      ? entry
+      : flyoverPreloaded.find((e) => e.img.complete && e.img.naturalWidth > 0);
+    if (!readyEntry) return;
     lastFlyoverIdx = idx;
-    const mem = allPhotos[idx];
-    flyoverPolaroid.innerHTML = `<img src="${mem.src}" alt="" />`;
+    let imgEl = flyoverPolaroid.querySelector('img');
+    if (!imgEl) {
+      imgEl = document.createElement('img');
+      imgEl.alt = '';
+      flyoverPolaroid.appendChild(imgEl);
+    }
+    imgEl.src = readyEntry.mem.src;
     flyoverPolaroid.hidden = false;
     flyoverPolaroid.style.transform = `rotate(${idx % 2 === 0 ? -4 : 4}deg)`;
   }
