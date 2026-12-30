@@ -75,6 +75,7 @@ const COZY_TRACKS = [
 export class SoundManager {
   constructor(playlist = []) {
     this.enabled = true;
+    this._resumeOnEnable = false;
     this.ctx = null;
     this.playlist = playlist;
     this.trackIndex = 0;
@@ -111,8 +112,9 @@ export class SoundManager {
   toggle() {
     this.enabled = !this.enabled;
     if (!this.enabled) {
+      this._resumeOnEnable = this.musicPlaying;
       this.pauseMusic();
-    } else if (this.musicPlaying) {
+    } else if (this._resumeOnEnable) {
       this.playMusic();
     }
     return this.enabled;
@@ -159,8 +161,9 @@ export class SoundManager {
     if (!this.playlist || this.playlist.length === 0) return;
     this.trackIndex = (this.trackIndex + 1) % this.playlist.length;
     this._synthStep = 0;
+    this.bgAudio?.pause();
+    this.bgAudio = null;
     if (this.musicPlaying) {
-      this.pauseMusic();
       this.playMusic();
     }
     this._onTrackChange?.(this.getCurrentTrack(), this.musicPlaying);
@@ -174,19 +177,24 @@ export class SoundManager {
 
   playMusic() {
     if (!this.enabled) return;
+    if (this.bgAudio) {
+      this.musicPlaying = true;
+      this.bgAudio.play().catch(() => {});
+      return;
+    }
     this.pauseMusic();
     this.musicPlaying = true;
     const track = this.getCurrentTrack();
 
     if (track && track.url) {
       this.bgAudio = new Audio(track.url);
-      this.bgAudio.loop = false;
+      this.bgAudio.loop = !!track.loop;
       this.bgAudio.volume = 0.36;
       this.bgAudio.addEventListener('ended', () => this.nextTrack());
       this.bgAudio.play().catch(() => {});
     } else {
       // Warm polyphonic Lo-Fi electric piano / music-box loop
-      const song = COZY_TRACKS[this.trackIndex % COZY_TRACKS.length];
+      const song = COZY_TRACKS[(track.synthIndex ?? this.trackIndex) % COZY_TRACKS.length];
       const playStep = () => {
         if (!this.enabled || !this.musicPlaying) return;
         const st = song.steps[this._synthStep % song.steps.length];
@@ -232,7 +240,6 @@ export class SoundManager {
     this.musicPlaying = false;
     if (this.bgAudio) {
       this.bgAudio.pause();
-      this.bgAudio = null;
     }
     if (this._synthTimer) {
       clearInterval(this._synthTimer);

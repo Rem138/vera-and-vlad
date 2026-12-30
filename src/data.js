@@ -59,9 +59,10 @@ export const GAME_CONFIG = {
   allowPreviewUnlock: true,
 
   playlist: [
-    { title: 'Наш тёплый Lo-Fi', artist: 'Романтичное пианино', url: null },
-    { title: 'Вечер у моря', artist: 'Уютная акустика', url: null },
-    { title: 'Зимняя шкатулка', artist: 'Новогодний перезвон', url: null },
+    { title: 'Arrival of the Birds', artist: 'The Cinematic Orchestra', url: 'assets/media/audio/arrival-of-the-birds.mp3', loop: true },
+    { title: 'Наш тёплый Lo-Fi', artist: 'Романтичное пианино', synthIndex: 0, url: null },
+    { title: 'Вечер у моря', artist: 'Уютная акустика', synthIndex: 1, url: null },
+    { title: 'Зимняя шкатулка', artist: 'Новогодний перезвон', synthIndex: 2, url: null },
   ],
 
   secretCoupon: {
